@@ -19,21 +19,12 @@ jobs:
       DEMO_MODE: "false"
       ALLOW_DEMO_GIVEAWAY_SEED: "true"
       MONGO_URI: ${{ secrets.MONGO_URI }}
-      JWT_SECRET: ${{ secrets.JWT_SECRET }}
-      CLAIM_ENCRYPTION_KEY: ${{ secrets.CLAIM_ENCRYPTION_KEY }}
-      DEVICE_HASH_SECRET: ${{ secrets.DEVICE_HASH_SECRET }}
     steps:
-      - name: Check required secrets are configured
+      - name: Check database secret is configured
         shell: bash
         run: |
-          missing=0
-          for name in MONGO_URI JWT_SECRET CLAIM_ENCRYPTION_KEY DEVICE_HASH_SECRET; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Missing GitHub Actions secret: $name"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
+          if [ -z "$MONGO_URI" ]; then
+            echo "::error::Missing GitHub Actions secret: MONGO_URI"
             exit 1
           fi
 

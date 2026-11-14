@@ -1,20 +1,26 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import { connectDatabase } from './config/database.js';
-import { validateEnvironment } from './config/env.js';
 import Giveaway from './models/Giveaway.js';
 import { giveawaySeeds } from './data/giveawayData.js';
 
 // This is an explicit, one-time bootstrap for an empty demo deployment.
 // It never updates, replaces, or deletes existing records.
 async function seedEmptyDemoDeployment() {
-  validateEnvironment();
-
   if (process.env.NODE_ENV !== 'production') {
     throw new Error('This command is intended only for the deployed demo environment (NODE_ENV=production).');
   }
+  if (process.env.DEMO_MODE !== 'false') {
+    throw new Error('Set DEMO_MODE=false before seeding the deployed demo catalog.');
+  }
   if (process.env.ALLOW_DEMO_GIVEAWAY_SEED !== 'true') {
     throw new Error('Set ALLOW_DEMO_GIVEAWAY_SEED=true temporarily to authorize this one-time demo bootstrap.');
+  }
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI must be configured for this one-time demo bootstrap.');
+  }
+  if (!/^mongodb\+srv:\/\//i.test(process.env.MONGO_URI) && !/[?&]replicaSet=[^&]+/i.test(process.env.MONGO_URI)) {
+    throw new Error('MONGO_URI must use mongodb+srv or specify a replicaSet.');
   }
 
   await connectDatabase();
