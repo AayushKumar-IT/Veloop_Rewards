@@ -9,11 +9,15 @@ import Winner from './models/Winner.js';
 import PrizeClaim from './models/PrizeClaim.js';
 import FraudEvent from './models/FraudEvent.js';
 import AuditLog from './models/AuditLog.js';
+import Wallet from './models/Wallet.js';
+import WalletTransaction from './models/WalletTransaction.js';
+import { publishSeedGiveaways } from './services/publicCatalog.js';
 
 try {
   validateEnvironment();
   await connectDatabase();
-  await Promise.all([User, Giveaway, Participation, EntryTransaction, Winner, PrizeClaim, FraudEvent, AuditLog].map((model) => model.init()));
+  await Promise.all([User, Giveaway, Participation, EntryTransaction, Winner, PrizeClaim, FraudEvent, AuditLog, Wallet, WalletTransaction].map((model) => model.init()));
+  await publishSeedGiveaways();
   const app = createApp();
   const port = Number(process.env.PORT ?? 4000);
   const server = app.listen(port, () => console.info(`VELOOP giveaway API listening on port ${port}`));

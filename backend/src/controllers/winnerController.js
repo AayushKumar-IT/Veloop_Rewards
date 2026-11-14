@@ -5,10 +5,14 @@ import PrizeClaim from '../models/PrizeClaim.js';
 import { decryptClaimDetails, encryptClaimDetails } from '../services/security.js';
 import { adminClaimStatusSchema, parseClaimDetails } from '../validators/schemas.js';
 import { finalizeWinners } from '../services/winnerService.js';
+import { getGiveawayPrizes } from '../services/giveawayPrizes.js';
 
 export async function submitClaim(req, res, next) {
   try {
-    const giveaway = await Giveaway.findOne({ $or: [{ eventId: req.params.id }, { slug: req.params.id }] });
+    const giveaway = await Giveaway.findOne({
+      $or: [{ eventId: req.params.id }, { slug: req.params.id }],
+      isDemo: { $ne: true },
+    });
     if (!giveaway) return res.status(404).json({ code: 'GIVEAWAY_NOT_FOUND', message: 'This giveaway is no longer available.' });
     const winner = await Winner.findOne({ giveawayId: giveaway.id, userId: req.user.id });
     if (!winner || !giveaway.winnersFinalizedAt) return res.status(403).json({ code: 'CLAIM_NOT_ALLOWED', message: 'This prize claim is not available for this account.' });
@@ -19,7 +23,9 @@ export async function submitClaim(req, res, next) {
     }
     const existing = await PrizeClaim.exists({ winnerId: winner.id });
     if (existing) return res.status(409).json({ code: 'CLAIM_ALREADY_SUBMITTED', message: 'Your claim has already been submitted.' });
-    const details = parseClaimDetails(giveaway.prizeType, req.body);
+    const prize = getGiveawayPrizes(giveaway).find((item) => item.prizeId === winner.prizeId);
+    if (!prize) return res.status(409).json({ code: 'PRIZE_CONFIGURATION_UNAVAILABLE', message: 'This prize claim is temporarily unavailable.' });
+    const details = parseClaimDetails(prize.prizeType, req.body);
     const encryptedDetails = encryptClaimDetails(details);
     const claim = await PrizeClaim.create({
       winnerId: winner.id,
@@ -42,7 +48,10 @@ export async function submitClaim(req, res, next) {
 
 export async function getMyClaim(req, res, next) {
   try {
-    const giveaway = await Giveaway.findOne({ $or: [{ eventId: req.params.id }, { slug: req.params.id }] });
+    const giveaway = await Giveaway.findOne({
+      $or: [{ eventId: req.params.id }, { slug: req.params.id }],
+      isDemo: { $ne: true },
+    });
     if (!giveaway) return res.status(404).json({ code: 'GIVEAWAY_NOT_FOUND', message: 'This giveaway is no longer available.' });
     const winner = await Winner.findOne({ giveawayId: giveaway.id, userId: req.user.id });
     if (!winner) return res.status(403).json({ code: 'CLAIM_NOT_ALLOWED', message: 'This prize claim is not available for this account.' });

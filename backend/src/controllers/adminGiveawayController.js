@@ -5,7 +5,7 @@ import { adminGiveawaySchema, adminStatusSchema } from '../validators/schemas.js
 export async function listAdminGiveaways(req, res, next) {
   try {
     const giveaways = await Giveaway.find().sort({ startsAt: -1 }).select(
-      'eventId slug title status startsAt endsAt drawAt fee winnerCount participantCount winnersFinalizedAt',
+      'eventId slug title status startsAt endsAt drawAt fee winnerCount prizes activities participantCount winnersFinalizedAt',
     );
     return res.json({
       giveaways: giveaways.map((giveaway) => ({
@@ -17,7 +17,14 @@ export async function listAdminGiveaways(req, res, next) {
         endsAt: giveaway.endsAt,
         drawAt: giveaway.drawAt,
         fee: giveaway.fee,
+        activities: giveaway.activities,
         winners: giveaway.winnerCount,
+        prizes: giveaway.prizes?.length ? giveaway.prizes : [{
+          prizeId: 'default',
+          position: 1,
+          name: giveaway.title,
+          winnerCount: giveaway.winnerCount,
+        }],
         participants: giveaway.participantCount,
         winnersFinalized: Boolean(giveaway.winnersFinalizedAt),
       })),
@@ -31,8 +38,26 @@ export async function createGiveaway(req, res, next) {
     if (configuration.status === 'ACTIVE' && (configuration.startsAt > new Date() || configuration.endsAt <= new Date())) {
       return res.status(400).json({ code: 'INVALID_GIVEAWAY_DATES', message: 'An active giveaway must be within its configured start and end dates.' });
     }
+    const { prizes: configuredPrizes, ...legacyConfiguration } = configuration;
+    const prizes = configuredPrizes ?? [{
+      prizeId: 'default',
+      position: 1,
+      name: configuration.title,
+      description: configuration.description,
+      visual: configuration.visual,
+      value: configuration.value,
+      prizeType: configuration.prizeType,
+      winnerCount: configuration.winnerCount,
+    }];
+    const activities = configuration.activities ?? [
+      { activityId: 'complete-profile', title: 'Complete your profile', description: 'Verify your email and complete your account profile.', entries: 2, type: 'PROFILE_COMPLETION' },
+      { activityId: 'daily-check-in', title: 'Daily check-in', description: 'Check in once each UTC day while the giveaway is live.', entries: 1, type: 'DAILY_CHECK_IN' },
+    ];
     const giveaway = await Giveaway.create({
-      ...configuration,
+      ...legacyConfiguration,
+      activities,
+      prizes,
+      winnerCount: prizes.reduce((total, prize) => total + prize.winnerCount, 0),
       participantCount: 0,
       participationSettings: { onePerUser: true, allowReentry: false },
     });

@@ -1,9 +1,29 @@
-import { getDemoPublicResponse } from '../data/demoGiveaways.js';
-
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
+const ACCESS_TOKEN_KEY = 'veloop-access-token';
+const LEGACY_ACCESS_TOKEN_KEY = 'veloop-demo-token';
+
+export function getAccessToken() {
+  const token = localStorage.getItem(ACCESS_TOKEN_KEY);
+  if (token) return token;
+  const legacyToken = localStorage.getItem(LEGACY_ACCESS_TOKEN_KEY);
+  if (!legacyToken) return null;
+  localStorage.setItem(ACCESS_TOKEN_KEY, legacyToken);
+  localStorage.removeItem(LEGACY_ACCESS_TOKEN_KEY);
+  return legacyToken;
+}
+
+export function storeAccessToken(token) {
+  localStorage.setItem(ACCESS_TOKEN_KEY, token);
+  localStorage.removeItem(LEGACY_ACCESS_TOKEN_KEY);
+}
+
+export function clearAccessToken() {
+  localStorage.removeItem(ACCESS_TOKEN_KEY);
+  localStorage.removeItem(LEGACY_ACCESS_TOKEN_KEY);
+}
 
 export async function apiRequest(path, options = {}) {
-  const token = localStorage.getItem('veloop-demo-token');
+  const token = getAccessToken();
   let deviceId = localStorage.getItem('veloop-device-id');
   if (!deviceId) {
     deviceId = crypto.randomUUID();
@@ -29,10 +49,6 @@ export async function apiRequest(path, options = {}) {
       },
     });
   } catch (error) {
-    if ((!options.method || options.method === 'GET') && error instanceof TypeError) {
-      const demoResponse = getDemoPublicResponse(path);
-      if (demoResponse) return demoResponse;
-    }
     if (error instanceof TypeError) {
       throw new Error('The account service cannot be reached. Check the backend startup logs and MongoDB connection, then try again.');
     }

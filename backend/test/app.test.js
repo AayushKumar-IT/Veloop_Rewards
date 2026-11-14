@@ -17,6 +17,34 @@ test('health endpoint responds with a request identifier', async () => {
   }
 });
 
+test('liveness health endpoint is independent of database readiness', async () => {
+  const server = createApp().listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  const { port } = server.address();
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/api/health/live`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: 'ok' });
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
+test('readiness health endpoint returns unavailable while MongoDB is disconnected', async () => {
+  const server = createApp().listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  const { port } = server.address();
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/api/health/ready`);
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { status: 'not_ready' });
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
 test('join endpoint requires authentication', async () => {
   const server = createApp().listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
@@ -27,6 +55,20 @@ test('join endpoint requires authentication', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: '{}',
     });
+    assert.equal(response.status, 401);
+    assert.equal((await response.json()).code, 'LOGIN_REQUIRED');
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
+test('wallet endpoint requires authentication', async () => {
+  const server = createApp().listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  const { port } = server.address();
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/api/wallet`);
     assert.equal(response.status, 401);
     assert.equal((await response.json()).code, 'LOGIN_REQUIRED');
   } finally {
@@ -61,7 +103,7 @@ test('admin dashboards are protected by authentication', async () => {
   await new Promise((resolve) => server.once('listening', resolve));
   const { port } = server.address();
   try {
-    for (const path of ['/api/admin/giveaways', '/api/admin/claims']) {
+    for (const path of ['/api/admin/giveaways', '/api/admin/claims', '/api/admin/fraud-events']) {
       const response = await fetch(`http://127.0.0.1:${port}${path}`);
       assert.equal(response.status, 401);
       assert.equal((await response.json()).code, 'LOGIN_REQUIRED');

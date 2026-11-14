@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: veloop-rewards-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/ready
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "false"
+      - key: PRODUCTION_CONTENT_APPROVED
+        value: "false"
+      - key: INTERNAL_WALLET_CREDITS_ENABLED
+        value: "false"
+      - key: CLIENT_URL
+        value: https://vel.rewards.com,https://veloop-rewards-mauve.vercel.app
+      - key: PUBLIC_APP_URL
+        value: https://veloop-rewards-mauve.vercel.app
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLAIM_ENCRYPTION_KEY
+        sync: false
+      - key: DEVICE_HASH_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false

@@ -51,9 +51,13 @@ function askHidden(question) {
   });
 }
 
-async function createDevelopmentAdmin() {
-  if (process.env.NODE_ENV === 'production' || process.env.DEMO_MODE !== 'true') {
-    throw new Error('This helper creates development-only accounts. Production admin accounts must use the approved identity provider.');
+async function createAdmin() {
+  const production = process.env.NODE_ENV === 'production';
+  if (production && (process.env.ADMIN_BOOTSTRAP_ENABLED !== 'true' || !process.argv.includes('--bootstrap-production'))) {
+    throw new Error('Production bootstrap requires ADMIN_BOOTSTRAP_ENABLED=true and the --bootstrap-production argument.');
+  }
+  if (!production && process.env.DEMO_MODE !== 'true') {
+    throw new Error('Admin setup is available only in production or local demo mode.');
   }
   validateEnvironment();
 
@@ -68,6 +72,9 @@ async function createDevelopmentAdmin() {
 
   const existing = await User.exists({ email: input.email.toLowerCase() });
   if (existing) throw new Error('That email already has an account. Use a new email for the dedicated local admin account.');
+  if (production && await User.exists({ role: 'ADMIN' })) {
+    throw new Error('A production administrator already exists. Further admin provisioning must use an authenticated, authorized process.');
+  }
 
   const passwordHash = await bcrypt.hash(input.password, 12);
   const user = await User.create({
@@ -75,13 +82,14 @@ async function createDevelopmentAdmin() {
     email: input.email.toLowerCase(),
     passwordHash,
     role: 'ADMIN',
+    emailVerified: true,
     balances: {},
   });
-  console.info(`Development admin created for ${user.email}. Sign in at /login and open /admin.`);
+  console.info(`${production ? 'Production' : 'Development'} admin created for ${user.email}. Sign in at /login and open /admin.`);
 }
 
 try {
-  await createDevelopmentAdmin();
+  await createAdmin();
 } catch (error) {
   console.error(`Admin setup failed: ${error.message}`);
   process.exitCode = 1;

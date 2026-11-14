@@ -3,25 +3,52 @@ const endsAt = new Date(Date.now() + 12 * 24 * 60 * 60 * 1000);
 const drawAt = new Date(Date.now() + 12 * 24 * 60 * 60 * 1000);
 
 export const giveawaySeeds = [
-  { eventId: 'GW-PHONE-2026', slug: 'iphone-15-pro', title: 'iPhone 15 Pro', label: '01 · GRAND PRIZE', description: 'A little more room for the things you love.', visual: 'phone', value: '₹1,34,900', prizeType: 'PHYSICAL', fee: { currency: 'VES', amount: 250 }, winners: 1, participants: 2384 },
-  { eventId: 'GW-WATCH-2026', slug: 'apple-watch', title: 'Apple Watch Series 9', label: '02 · DAILY ESSENTIAL', description: 'A thoughtful companion for every kind of day.', visual: 'watch', value: '₹41,900', prizeType: 'PHYSICAL', fee: { currency: 'VES', amount: 200 }, winners: 3, participants: 1942 },
-  { eventId: 'GW-AIRPODS-2026', slug: 'airpods-pro', title: 'AirPods Pro', label: '03 · SOUND, REIMAGINED', description: 'Make space for your next favourite soundtrack.', visual: 'audio', value: '₹24,900', prizeType: 'PHYSICAL', fee: { currency: 'SVES', amount: 500 }, winners: 5, participants: 1670 },
-  { eventId: 'GW-AMAZON-2000-2026', slug: 'amazon-2000', title: '₹2,000 Amazon Voucher', label: '04 · YOUR NEXT FIND', description: 'A little something for the list you keep adding to.', visual: 'voucher', value: '₹2,000', prizeType: 'GIFT_CARD', fee: { currency: 'VES', amount: 500 }, winners: 10, participants: 1412 },
-  { eventId: 'GW-AMAZON-500-2026', slug: 'amazon-500', title: '₹500 Amazon Voucher', label: '05 · SMALL JOY', description: 'A useful little treat, on us.', visual: 'voucher', value: '₹500', prizeType: 'GIFT_CARD', fee: { currency: 'VES', amount: 300 }, winners: 10, participants: 1038 },
-  { eventId: 'GW-AMAZON-20-2026', slug: 'amazon-20', title: '₹20 Voucher', label: '06 · JUST BECAUSE', description: 'A small surprise can still make your day.', visual: 'voucher', value: '₹20', prizeType: 'DIGITAL', fee: { currency: 'TOKENS', amount: 2000 }, winners: 20, participants: 820 },
+  {
+    eventId: 'GW-PHONE-2026',
+    slug: 'reward-edit',
+    title: 'The VELOOP Reward Edit',
+    label: 'EXCLUSIVE GIVEAWAY',
+    description: 'Complete simple activities, collect entries and get a chance to win.',
+    visual: 'phone',
+    value: '₹1,34,900',
+    prizeType: 'PHYSICAL',
+    winners: 19,
+    prizes: [
+      { prizeId: 'iphone-15-pro', position: 1, name: 'iPhone 15 Pro', description: 'A little more room for the things you love.', visual: 'phone', value: '₹1,34,900', prizeType: 'PHYSICAL', winnerCount: 1 },
+      { prizeId: 'apple-watch-series-9', position: 2, name: 'Apple Watch Series 9', description: 'A thoughtful companion for every kind of day.', visual: 'watch', value: '₹41,900', prizeType: 'PHYSICAL', winnerCount: 3 },
+      { prizeId: 'airpods-pro', position: 3, name: 'AirPods Pro', description: 'Make space for your next favourite soundtrack.', visual: 'audio', value: '₹24,900', prizeType: 'PHYSICAL', winnerCount: 5 },
+      { prizeId: 'amazon-gift-card', position: 4, name: 'Amazon Gift Card', description: 'A useful little treat for something on your list.', visual: 'voucher', value: '₹2,000', prizeType: 'GIFT_CARD', winnerCount: 10 },
+    ],
+    activities: [
+      { activityId: 'complete-profile', title: 'Complete your profile', description: 'Verify your email and make sure your account details are complete.', entries: 2, type: 'PROFILE_COMPLETION' },
+      { activityId: 'daily-check-in', title: 'Daily check-in', description: 'Check in once each day while the giveaway is live.', entries: 1, type: 'DAILY_CHECK_IN' },
+    ],
+  },
 ].map((item) => ({
   ...item,
-  descriptionLong: `${item.description} The reward and draw details shown here are sample project data; confirm final availability and terms before production.`,
+  isDemo: false,
+  descriptionLong: item.description,
   status: 'ACTIVE',
   startsAt,
   endsAt,
   drawAt,
   eligibility: 'Eligible, signed-in VELOOP Rewards accounts; official event rules apply.',
-  rules: ['One participation per account per giveaway.', 'The listed fee is deducted from the specified virtual currency balance.', 'The server verifies participation eligibility and available balance.', 'Winners are published after an authorized draw is finalized.', 'Winners must submit a claim within 7 days of announcement.'],
+  rules: ['Complete eligible activities to earn giveaway entries.', 'One profile completion and one daily check-in per UTC day are eligible.', 'Entries are assigned to your account and used in the authorized prize draw.', 'Winners are published after an authorized draw is finalized.', 'Winners must submit a claim within 7 days of announcement.'],
+  prizes: item.prizes ?? [{
+    prizeId: item.slug,
+    position: 1,
+    name: item.title,
+    description: item.description,
+    visual: item.visual,
+    value: item.value,
+    prizeType: item.prizeType,
+    winnerCount: item.winners,
+  }],
   claimDeadlineDays: 7,
-  participationSettings: { onePerUser: true, allowReentry: false },
+  participationSettings: { onePerUser: true, allowReentry: true },
 }));
 
+export const demoHistoryEventId = 'GW-HISTORY-DEMO';
 export const previousWinnerSeeds = [
   { publicUserId: 'VE****82', prize: 'iPhone 15 Pro', event: 'August Reward Edit', date: new Date('2026-08-05T12:00:00.000Z'), visual: 'phone' },
   { publicUserId: 'VE****42', prize: 'Apple Watch Series 9', event: 'Summer Rewards', date: new Date('2026-08-06T12:00:00.000Z'), visual: 'watch' },

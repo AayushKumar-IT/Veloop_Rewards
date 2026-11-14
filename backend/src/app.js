@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import routes from './routes/index.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 import { requestContext } from './middleware/requestContext.js';
@@ -21,6 +22,13 @@ export function createApp() {
   }));
   app.use(express.json({ limit: '12kb', strict: true }));
   app.use(requestContext);
+  app.get('/api/health/live', (req, res) => res.json({ status: 'ok' }));
+  app.get('/api/health/ready', (req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ status: 'not_ready' });
+    }
+    return res.json({ status: 'ready' });
+  });
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use('/api', routes);
   app.use(notFound);
