@@ -1247,16 +1247,22 @@ function AccountEmailForm({ mode }) {
     setMessage('');
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form).entries());
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
     try {
       const result = await apiRequest(`/api/auth/${isResend ? 'resend-verification' : 'forgot-password'}`, {
         method: 'POST',
         body: JSON.stringify(fields),
+        signal: controller.signal,
       });
       setMessage(result.message);
       form.reset();
     } catch (requestError) {
-      setError(requestError.message);
+      setError(requestError.name === 'AbortError'
+        ? 'The email service took too long to respond. Please try again shortly.'
+        : requestError.message);
     } finally {
+      window.clearTimeout(timeout);
       setBusy(false);
     }
   }

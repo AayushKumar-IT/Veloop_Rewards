@@ -60,11 +60,21 @@ function makeTransport() {
     port,
     secure: process.env.SMTP_SECURE === 'true' || port === 465,
     requireTLS: port !== 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASSWORD,
     },
   });
+}
+
+function emailDeliveryError(error) {
+  return Object.assign(
+    new Error('Email delivery is temporarily unavailable. Please try again in a few minutes.'),
+    { statusCode: 503, codeName: 'EMAIL_DELIVERY_FAILED', cause: error },
+  );
 }
 
 export async function sendAccountEmail({ to, name, token, purpose }) {
@@ -95,7 +105,11 @@ export async function sendAccountEmail({ to, name, token, purpose }) {
   };
   if (testTransport) {
     testOutbox.push(message);
-    await testTransport(message);
+    try {
+      await testTransport(message);
+    } catch (error) {
+      throw emailDeliveryError(error);
+    }
     return;
   }
   if (process.env.NODE_ENV === 'test') {
@@ -105,6 +119,8 @@ export async function sendAccountEmail({ to, name, token, purpose }) {
   const transport = makeTransport();
   try {
     await transport.sendMail(message);
+  } catch (error) {
+    throw emailDeliveryError(error);
   } finally {
     transport.close();
   }
