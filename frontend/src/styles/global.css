@@ -8,6 +8,7 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
   --ink: #f0f3ef;
   --muted: #9ba49c;
   --green: #b6ef72;
@@ -28,4 +29,7 @@ a { color: inherit; }
 ::selection { background: #b6ef72; color: #10150e; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 767px) {
+  :root { scroll-padding-top: 82px; }
 }

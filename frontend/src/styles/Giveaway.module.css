@@ -1082,3 +1082,677 @@
   .artCardBack { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
   .heroArt:hover .artCardBack { transform: rotate(4deg) translate(5px,-5px); }
 }
+
+.heroCopy h1,
+.detailCopy h1,
+.sectionHeading h2,
+.rewardsHeading h2 {
+  text-wrap: balance;
+}
+
+.heroCopy h1,
+.detailCopy h1 {
+  line-height: 1.04;
+}
+
+.prizeCard {
+  position: relative;
+  border-color: #303a31;
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+}
+
+.prizeCard:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, .38), 0 0 34px rgba(169, 220, 104, .12);
+}
+
+.cardArtwork {
+  min-height: 240px;
+  isolation: isolate;
+}
+
+.cardArtwork::before {
+  position: absolute;
+  z-index: 0;
+  inset: 12% 18%;
+  border: 1px solid rgba(220, 242, 205, .1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: scale(.82);
+  transition: transform .45s ease, border-color .45s ease;
+}
+
+.prizeCard:hover .cardArtwork::before {
+  border-color: rgba(220, 242, 205, .22);
+  transform: scale(1);
+}
+
+.cardValue {
+  min-width: 118px;
+  border-color: rgba(220, 242, 205, .24);
+  background: linear-gradient(135deg, rgba(20, 28, 19, .94), rgba(11, 15, 12, .86));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+
+.cardValue small {
+  color: #b7c9a9;
+}
+
+.cardValue strong {
+  color: #e0f3cb;
+  font-size: 15px;
+}
+
+.prizeLabel {
+  padding: 8px 10px;
+  border: 1px solid rgba(230, 242, 223, .14);
+  border-radius: 999px;
+  background: rgba(10, 14, 11, .38);
+  color: #e0ead9;
+  backdrop-filter: blur(10px);
+}
+
+.cardBody {
+  min-height: 204px;
+  padding: 21px 21px 18px;
+}
+
+.cardTitleRow h3 {
+  line-height: 1.35;
+}
+
+.cardBody > p {
+  color: #a5b0a4;
+  line-height: 1.7;
+}
+
+.stepsGrid {
+  gap: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.stepCard,
+.stepCard:last-child {
+  min-height: 220px;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #303a31;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(174, 222, 117, .09), transparent 49%),
+    linear-gradient(155deg, #171d18, #111512 78%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.stepCard::after {
+  position: absolute;
+  right: -24px;
+  bottom: -34px;
+  width: 112px;
+  height: 112px;
+  border: 1px solid rgba(190, 231, 153, .08);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.stepNumber {
+  position: absolute;
+  top: 21px;
+  right: 21px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #384636;
+  border-radius: 11px;
+  background: #20291d;
+  color: #c9ef9e;
+  font-size: 11px;
+}
+
+.stepIcon {
+  width: 48px;
+  height: 48px;
+  margin: 0 0 20px;
+  border: 1px solid #394833;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #293624, #1d281c);
+  color: #c9ef9e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 8px 22px rgba(0, 0, 0, .18);
+}
+
+.stepCard h3 {
+  margin-bottom: 8px;
+  color: #edf3e9;
+  font-size: 15px;
+}
+
+.stepCard p {
+  color: #a1ada0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.stepArrow {
+  top: 34px;
+  right: 67px;
+  width: 28px;
+  height: 28px;
+  border-color: #394536;
+  background: #1b221b;
+  color: #c0e98f;
+}
+
+.sectionHeading {
+  margin-bottom: 34px;
+}
+
+.sectionHeading h2,
+.rewardsHeading h2,
+.faqIntro h2,
+.trustIntro h2 {
+  color: #edf2e9;
+}
+
+.sectionHeading > p,
+.rewardsHeading p {
+  max-width: 560px;
+  color: #a0aaa0;
+}
+
+.rewardsHeading {
+  gap: 24px;
+}
+
+.collectionLabel {
+  flex: none;
+  border-color: #354034;
+  background: #151a16;
+  color: #b6c1b2;
+}
+
+.collectionFilters button {
+  min-height: 40px;
+  border-radius: 8px;
+}
+
+.winnerTicker {
+  border-color: #364332;
+  background: linear-gradient(105deg, #1d281b, #151b16 76%);
+}
+
+.winnerEmpty,
+.historyList {
+  border-color: #303a31;
+  background: #121613;
+}
+
+.winnerEmpty strong,
+.historyWho strong,
+.historyPrize strong {
+  color: #e3ebe0;
+}
+
+.historyRow {
+  border-bottom-color: #29312a;
+}
+
+.walletPage,
+.adminPage {
+  width: min(100% - 32px, 1180px);
+}
+
+.detailHeroInner,
+.detailContent {
+  scroll-margin-top: 92px;
+}
+
+.detailHeroInner {
+  gap: 24px;
+}
+
+.detailCopy {
+  min-width: 0;
+}
+
+.detailVisualWrap .productVisualImage {
+  max-width: 100%;
+}
+
+.activityCard {
+  border-radius: 12px;
+  background: linear-gradient(145deg, #171d18, #121613);
+}
+
+.stickyJoin {
+  top: 92px;
+}
+
+.modalPanel {
+  width: min(100%, 520px);
+}
+
+@media (min-width: 992px) {
+  .stepsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero {
+    min-height: 470px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr);
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(48px, 6vw, 61px);
+  }
+
+  .heroArt {
+    min-width: 0;
+    transform: scale(.8);
+  }
+
+  .heroStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 0;
+  }
+
+  .heroStats > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .heroStats > div:nth-child(-n+2) {
+    border-bottom: 1px solid #29312a;
+  }
+
+  .prizeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailContent {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 34px;
+    padding-bottom: 18px;
+  }
+
+  .heroCopy {
+    padding: 0;
+  }
+
+  .heroCopy h1 {
+    margin: 16px 0 14px;
+    font-size: clamp(42px, 10.5vw, 60px);
+    line-height: 1.03;
+  }
+
+  .heroCopy > p {
+    max-width: 46ch;
+    font-size: 13px;
+  }
+
+  .heroActions {
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .heroArt {
+    min-height: 310px;
+    margin: 0;
+    transform: scale(.78);
+    transform-origin: center;
+  }
+
+  .heroStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 0;
+  }
+
+  .heroStats > div {
+    min-width: 0;
+    min-height: 68px;
+    padding: 9px;
+    border-bottom: 1px solid #29312a;
+  }
+
+  .heroStats > div:nth-child(even) {
+    border-right: 0;
+  }
+
+  .heroStats > div:nth-child(n+3) {
+    border-bottom: 0;
+  }
+
+  .heroStats > div:first-child {
+    padding-left: 9px;
+  }
+
+  .heroStats strong {
+    font-size: 14px;
+  }
+
+  .heroStats small {
+    font-size: 7px;
+    line-height: 1.45;
+  }
+
+  .countdownDigits {
+    gap: 5px;
+  }
+
+  .countdownDigits > span {
+    font-size: 13px;
+  }
+
+  .section,
+  .rewardsSection {
+    padding-top: 58px;
+    padding-bottom: 58px;
+  }
+
+  .howSection {
+    padding-top: 30px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 24px;
+  }
+
+  .sectionHeading h2,
+  .rewardsHeading h2,
+  .faqIntro h2,
+  .trustIntro h2 {
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.15;
+  }
+
+  .rewardsHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .collectionToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .collectionFilters {
+    width: 100%;
+  }
+
+  .collectionFilters button {
+    min-width: 0;
+    flex: 1;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .prizeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cardArtwork {
+    min-height: 0;
+    height: clamp(210px, 67vw, 285px);
+  }
+
+  .cardBody {
+    min-height: 0;
+    padding: 18px 16px 16px;
+  }
+
+  .cardBody > p {
+    min-height: 0;
+  }
+
+  .cardMeta {
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+
+  .cardFooter {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cardFooter strong {
+    font-size: 12px;
+  }
+
+  .joinLink {
+    white-space: nowrap;
+  }
+
+  .stepsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .stepCard,
+  .stepCard:last-child {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas:
+      "icon number"
+      "icon title"
+      "icon body";
+    align-content: center;
+    column-gap: 15px;
+    padding: 19px;
+  }
+
+  .stepNumber {
+    position: static;
+    grid-area: number;
+    justify-self: end;
+    width: auto;
+    height: auto;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 9px;
+  }
+
+  .stepIcon {
+    grid-area: icon;
+    align-self: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .stepCard h3 {
+    grid-area: title;
+    margin: 8px 0 4px;
+    font-size: 14px;
+  }
+
+  .stepCard p {
+    grid-area: body;
+    max-width: 42ch;
+    font-size: 11px;
+  }
+
+  .stepArrow {
+    display: none;
+  }
+
+  .winnerTicker {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 11px;
+    padding: 13px;
+  }
+
+  .tickerText {
+    flex-basis: calc(100% - 50px);
+    padding-left: 48px;
+    margin-top: -6px;
+    line-height: 1.6;
+  }
+
+  .winnerEmpty {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .pendingBadge {
+    margin-left: 52px;
+  }
+
+  .historyRow {
+    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .historyCheck {
+    display: none;
+  }
+
+  .trustInner,
+  .faqSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .detailHeroInner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .detailCopy {
+    padding: 24px 0 0;
+  }
+
+  .backLink {
+    margin-bottom: 22px;
+  }
+
+  .detailCopy h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: 1.04;
+  }
+
+  .detailVisualWrap {
+    min-height: 280px;
+  }
+
+  .detailVisualWrap .productVisual {
+    width: min(100%, 280px);
+    height: 270px;
+  }
+
+  .detailContent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 20px;
+    padding-bottom: 52px;
+  }
+
+  .detailAside {
+    grid-row: 1;
+  }
+
+  .stickyJoin {
+    position: static;
+  }
+
+  .activityCard {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .activityCard > button,
+  .activityComplete {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .entrySummary {
+    flex-wrap: wrap;
+  }
+
+  .detailFooterBand .container {
+    min-height: 70px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .walletHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .walletBalances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adminWalletCreditForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .heroArt {
+    min-height: 270px;
+    margin: -5px -25px;
+    transform: scale(.69);
+  }
+
+  .heroStats > div {
+    gap: 7px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .statIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cardValue {
+    min-width: 0;
+    padding: 8px 9px;
+  }
+
+  .winnerCount {
+    right: 10px;
+    bottom: 12px;
+    padding: 8px 9px;
+  }
+
+  .cardValue strong {
+    font-size: 12px;
+  }
+
+  .cardFooter {
+    flex-direction: column;
+  }
+}
