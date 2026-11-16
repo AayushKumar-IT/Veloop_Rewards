@@ -57,6 +57,9 @@ export async function apiRequest(path, options = {}) {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status >= 500) {
+      if (response.status === 503 && body.code?.startsWith('EMAIL_DELIVERY_') && body.message) {
+        throw new Error(body.message);
+      }
       throw new Error('The account service is unavailable. Check the backend startup logs and MongoDB connection, then try again.');
     }
     const error = new Error(body.message ?? 'We could not complete that request. Please try again.');
